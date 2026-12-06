@@ -90,6 +90,8 @@ Kasugai uses its own remote type (`kasugai-ssh`), so it can be installed next to
 
 Some extensions, such as the Tailscale extension, open SSH windows with the remote type `ssh-remote`, which belongs to the other SSH remote extensions. To open those windows with Kasugai, set `"kasugai.handleSshRemote": true` and disable the other SSH remote extensions (open-remote-ssh, Remote - SSH): only one extension can handle `ssh-remote`. The setting applies to windows opened after the change.
 
+If such a window opens while the setting is off and no other SSH remote extension is enabled, the editor reports *No remote extension installed to resolve ssh-remote*. Kasugai then shows a notification with **Turn On and Reload**, which turns the setting on and reloads the window.
+
 ## SSH host requirements
 
 - Linux (x86_64, ARMv7l, ARMv8l/AArch64, ppc64le, riscv64, s390x, loong64), macOS, FreeBSD, Windows 10+

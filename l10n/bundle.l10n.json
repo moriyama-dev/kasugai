@@ -49,5 +49,8 @@
 	"Reload Window": "Reload Window",
 	"Kasugai {0} is installed. Reload the window to start using it.": "Kasugai {0} is installed. Reload the window to start using it.",
 	"Open Release Page": "Open Release Page",
-	"Kasugai: the update failed ({0}). You can install it manually from the release page.": "Kasugai: the update failed ({0}). You can install it manually from the release page."
+	"Kasugai: the update failed ({0}). You can install it manually from the release page.": "Kasugai: the update failed ({0}). You can install it manually from the release page.",
+	"Turn On and Reload": "Turn On and Reload",
+	"This window was opened as \"{0}\" (for example from the Tailscale extension), and no extension handles that type. Open these windows with Kasugai?": "This window was opened as \"{0}\" (for example from the Tailscale extension), and no extension handles that type. Open these windows with Kasugai?",
+	"Kasugai could not change the setting. Turn on \"{0}\" in the settings, then reload the window.": "Kasugai could not change the setting. Turn on \"{0}\" in the settings, then reload the window."
 }

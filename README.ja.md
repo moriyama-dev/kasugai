@@ -92,6 +92,8 @@ Kasugai は独自のリモートの種類（`kasugai-ssh`）を使います。�
 
 Tailscale の拡張機能などは、SSH のウィンドウを `ssh-remote` という種類で開きます。これはほかの SSH リモート拡張機能の種類です。こうしたウィンドウも Kasugai で開くには、`"kasugai.handleSshRemote": true` にして、ほかの SSH リモート拡張機能（open-remote-ssh、Remote - SSH）を無効にします。`ssh-remote` を受け持てる拡張機能は 1 つだけだからです。設定は、変えたあとに開くウィンドウから効きます。
 
+設定がオフで、ほかの SSH リモート拡張機能も有効になっていないときにこうしたウィンドウを開くと、エディターは *No remote extension installed to resolve ssh-remote* というエラーを出します。このとき Kasugai は「オンにして再読み込み」（Turn On and Reload）のボタンが付いた通知を出します。押すと設定がオンになり、ウィンドウが再読み込みされます。
+
 ## 設定
 
 主な設定は次のとおりです。すべての設定は [README.md](README.md#settings) にあります。

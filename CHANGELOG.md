@@ -3,6 +3,14 @@ Changelog
 
 All notable changes to this project will be documented in this file.
 
+[v0.3.2](https://github.com/moriyama-dev/kasugai/releases/tag/v0.3.2) | 2026-12-05
+----------------------------------------------------------------------------------
+
+### Added
+
+- When a window is opened as `ssh-remote+<host>` (for example from the Tailscale extension) while `kasugai.handleSshRemote` is off and no other SSH remote extension is enabled, Kasugai shows a notification with **Turn On and Reload**. Until now the window only ended in the editor's *No remote extension installed to resolve ssh-remote* error, which does not say which setting to change.
+
+
 [v0.3.1](https://github.com/moriyama-dev/kasugai/releases/tag/v0.3.1) | 2026-11-19
 ----------------------------------------------------------------------------------
 

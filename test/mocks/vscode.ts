@@ -16,8 +16,24 @@ const commands = {
     executeCommand: vi.fn(),
 };
 
-const env = {
-    appRoot: '/bin/vscodium/app'
+const env: { appRoot: string; remoteName: string | undefined } = {
+    appRoot: '/bin/vscodium/app',
+    remoteName: undefined,
+};
+
+enum ConfigurationTarget {
+    Global = 1,
+    Workspace = 2,
+    WorkspaceFolder = 3
+}
+
+interface InstalledExtension {
+    id: string;
+    packageJSON: unknown;
+}
+
+const extensions: { all: InstalledExtension[] } = {
+    all: [],
 };
 
 class ExtensionContext {
@@ -130,8 +146,10 @@ const workspace = {
 
 export {
     commands,
+    ConfigurationTarget,
     env,
     ExtensionContext,
+    extensions,
     ProgressLocation,
     RemoteAuthorityResolverContext,
     RemoteAuthorityResolverError,

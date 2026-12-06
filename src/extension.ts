@@ -7,6 +7,7 @@ import { HostTreeDataProvider } from './hostTreeView';
 import { openRepository, reportIssue } from './feedback';
 import { FeedbackViewProvider } from './feedbackView';
 import { offerProposedApiSetup } from './setup';
+import { offerSshRemoteHandling } from './sshRemoteOffer';
 import { Updater } from './updater';
 import { getRemoteWorkspaceLocationData, RemoteLocationHistory } from './remoteLocationHistory';
 
@@ -44,6 +45,12 @@ export async function activate(context: vscode.ExtensionContext) {
                 t('Kasugai: "kasugai.handleSshRemote" is on, but another SSH remote extension already handles "{0}" windows. Disable that extension, or turn the setting off.', COMPAT_SSH_AUTHORITY)
             );
         }
+    }
+    if (resolverRegistered && !isSshRemoteHandled()) {
+        // Woken up for an `ssh-remote` window that nobody is going to resolve:
+        // say how to fix it, next to the editor's own error
+        void offerSshRemoteHandling(context.extension?.id ?? 'moriyama-dev.kasugai-ssh', logger)
+            .catch(e => logger.error('Could not offer to handle ssh-remote windows', e));
     }
 
     const locationHistory = new RemoteLocationHistory(context);
