@@ -1,12 +1,37 @@
 {
-    "GHSA-3g3m-2fjr-6pw4": {
+    "GHSA-qxr8-q827-836c": {
         "active": true,
-        "notes": "glob: only expands Include patterns of the user's own ssh_config, no AbortSignal use. Fixed release (14.0.4) is less than two weeks old; upgrade after it has aged.",
-        "expiry": "2026-12-06"
+        "notes": "glob: the `ignore` option is not used; glob only expands Include patterns of the user's own ssh_config. Fixed in glob 14 only; move to it as a change of its own.",
+        "expiry": "2026-12-20"
+    },
+    "GHSA-c6wh-w8c3-cv3g": {
+        "active": true,
+        "notes": "glob: neither `ignore` nor `root` is used. Fixed in glob 14 only; move to it as a change of its own.",
+        "expiry": "2026-12-20"
     },
     "GHSA-g3hv-75wg-m249": {
         "active": true,
-        "notes": "minimatch: reached through glob, eslint and vsce with trusted patterns only. Revisit together with the glob upgrade.",
-        "expiry": "2026-12-06"
+        "notes": "minimatch: reached through glob, eslint and vsce with trusted patterns only. No fixed 10.x release; revisit together with the glob upgrade.",
+        "expiry": "2026-12-20"
+    },
+    "GHSA-c859-jr93-m5j4": {
+        "active": true,
+        "notes": "minimatch: escape() is not called by this extension or by glob for the patterns it expands. No fixed 10.x release; revisit together with the glob upgrade.",
+        "expiry": "2026-12-20"
+    },
+    "GHSA-ghv9-86vm-4v8m": {
+        "active": true,
+        "notes": "cross-spawn: development tooling only (eslint), not shipped; affects Windows. Fixed release (7.1.1) is less than two weeks old; upgrade after it has aged.",
+        "expiry": "2026-12-20"
+    },
+    "GHSA-m6qr-m48x-3xhh": {
+        "active": true,
+        "notes": "cross-spawn: development tooling only (eslint), not shipped; affects Windows. Fixed release (7.1.1) is less than two weeks old; upgrade after it has aged.",
+        "expiry": "2026-12-20"
+    },
+    "GHSA-w3gc-668g-rf8f": {
+        "active": true,
+        "notes": "cross-spawn: development tooling only (eslint), not shipped; affects Windows. Fixed release (7.1.1) is less than two weeks old; upgrade after it has aged.",
+        "expiry": "2026-12-20"
     }
 }
