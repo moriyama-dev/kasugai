@@ -17,7 +17,9 @@ const ARGV_KEY = 'enable-proposed-api';
 export async function offerProposedApiSetup(extensionId: string, logger: Log) {
     const enable = t('Enable Kasugai');
     const howTo = t('Show Me How');
-    const answer = await vscode.window.showWarningMessage(
+    // An error, not a warning: the editor hides warnings after a few seconds,
+    // and nothing else tells the user why remote windows do not open
+    const answer = await vscode.window.showErrorMessage(
         t('Kasugai needs a one-time permission to open SSH remote windows. Add it to this editor\'s runtime arguments (argv.json)? A restart of the editor is needed afterwards.'),
         enable,
         howTo

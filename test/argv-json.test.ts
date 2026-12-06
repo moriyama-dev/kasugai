@@ -2,8 +2,10 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parse } from 'jsonc-parser';
-import { afterEach, describe, expect, it } from 'vitest';
-import { addToArgvJson } from '../src/setup';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import * as vscode from 'vscode';
+import { Log } from './mocks/logger';
+import { addToArgvJson, offerProposedApiSetup } from '../src/setup';
 
 const ID = 'moriyama-dev.kasugai-ssh';
 
@@ -39,5 +41,23 @@ describe('addToArgvJson', () => {
         const file = tempFile();
         await addToArgvJson(file, ID);
         expect(parse(readFileSync(file, 'utf8'))).toEqual({ 'enable-proposed-api': [ID] });
+    });
+});
+
+describe('offerProposedApiSetup', () => {
+    afterEach(() => {
+        vi.mocked(vscode.window.showErrorMessage).mockReset();
+    });
+
+    it('asks with a notification that stays until it is answered', async () => {
+        vi.mocked(vscode.window.showErrorMessage).mockClear();
+        vi.mocked(vscode.window.showWarningMessage).mockClear();
+        vi.mocked(vscode.window.showErrorMessage).mockResolvedValue(undefined as never);
+
+        await offerProposedApiSetup(ID, new Log('test') as unknown as Parameters<typeof offerProposedApiSetup>[1]);
+
+        // An error with buttons stays on screen; a warning would be hidden after a few seconds
+        expect(vi.mocked(vscode.window.showErrorMessage).mock.calls as unknown[][]).toEqual([[expect.stringContaining('argv.json'), 'Enable Kasugai', 'Show Me How']]);
+        expect(vscode.window.showWarningMessage).not.toHaveBeenCalled();
     });
 });
